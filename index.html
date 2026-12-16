@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>PAPRIKAN</title>
+<meta name="description" content="PAPRIKAN is an independent game and app studio in Seoul, Korea. Makers of OBLIK, 내 곡괭이 어떡하냐 진짜, and Giffa.">
+<meta property="og:title" content="PAPRIKAN">
+<meta property="og:description" content="Independent studio in Seoul, Korea.">
+<meta property="og:image" content="https://paprikan.kr/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Logo colours. Red ink only ever sits on cream; cream sits on blue. */
+:root{--blue:#2F7698;--cream:#F7F1DF;--red:#A53336;--line:rgba(165,51,54,.28);--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cream)}
+body{color:var(--red);font:400 18px/1.6 Jost,"Noto Sans KR",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+a:focus-visible,video:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:3px}
+img,video{display:block;max-width:100%}
+.view{display:none}
+.view.on{display:block}
+
+/* The logo: cream disc, red ring, dancer. Same construction at every size */
+.emblem{position:relative;width:var(--s);height:var(--s);flex:none}
+.emblem::before{content:"";position:absolute;inset:9.375%;border-radius:50%;background:var(--cream)}
+.emblem::after{content:"";position:absolute;inset:10.235%;border-radius:50%;border:calc(var(--s)*.0181) solid var(--red)}
+.emblem img{position:relative;z-index:1;width:100%;height:100%}
+.word{display:block;background:currentColor;-webkit-mask:url(img/word.png) center/contain no-repeat;mask:url(img/word.png) center/contain no-repeat;aspect-ratio:1830/280}
+.menu{display:flex;gap:44px;font-weight:500}
+.menu a{padding:10px 2px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 4px)/0 1.5px no-repeat;transition:background-size .2s var(--out)}
+.menu a[aria-current]{background-size:100% 1.5px}
+
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px}
+/* Home: two layers of the same words. The disc decides which colour you see */
+html.athome,html.athome body{overflow:hidden}
+#home{position:fixed;inset:0;z-index:20;display:none;overflow:hidden;color:var(--cream)}
+#home.on{display:block}
+.layer{position:absolute;inset:0}
+#cloth{background:var(--blue) url(img/cloth.webp) center/cover}
+#paper{background:var(--cream);color:var(--red);clip-path:circle(0 at 50% 50%)}
+#ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lockup{position:absolute;inset:0;transition:opacity .25s var(--out)}
+#home.leaving .lockup{opacity:0;pointer-events:none}
+.big{position:absolute;top:var(--cy);font-weight:500;font-size:var(--fs);line-height:1;letter-spacing:.02em;white-space:nowrap;transform:translateY(-50%);padding:.4em .3em}
+.big.games{right:calc(50vw + var(--gap))}
+.big.apps{left:calc(50vw + var(--gap))}
+.lockup .word{position:absolute;left:50%;top:var(--wy);width:var(--ww);transform:translateX(-50%)}
+#home .foot{position:absolute;left:40px;right:40px;bottom:26px}
+#dancer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
+#dancer img{width:100%;height:100%}
+
+/* Arriving from the home: the content rises in order */
+.view.enter .wrap>*:not(.hero),.view.enter .hero>*{animation:rise .7s var(--out) both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+
+/* Inner pages */
+.head{max-width:1120px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:6px}
+.brand .emblem{--s:62px;margin-left:-8px}
+.brand .emblem::before{display:none}
+.brand .word{width:128px}
+.head .menu{gap:28px;font-size:18px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,241,223,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.lift{border-bottom-color:var(--line)}
+.todo{opacity:.45}
+.doc{max-width:720px}
+.doc h1{font-size:34px;font-weight:600;margin:48px 0 6px}
+.doc .date{font-size:15px;opacity:.7;margin:0 0 40px}
+.doc h2{font-size:20px;font-weight:600;margin:40px 0 12px}
+.doc li,.doc p{font-size:16px}
+.doc ul{padding-left:20px;margin:0}
+.doc li{margin:6px 0}
+#home .foot .links{display:flex;gap:28px}
+/* About: one poster. The dancer runs off the cloth, one line of type */
+#about{position:relative;overflow:clip;background:var(--blue) url(img/cloth.webp) center/cover;color:var(--cream)}
+#about .bar{color:var(--red);background:var(--cream);border:0}
+#about>.emblem{--s:min(124vh,76vw);position:absolute;left:82vw;top:112px;transform:translateX(-50%)}
+.poster{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1120px;width:100%;margin:0 auto;padding:64px 24px 40px}
+.poster h1{font-weight:500;font-size:clamp(40px,min(5vw,9.4vh),84px);line-height:1.04;letter-spacing:-.015em}
+.mail{font-size:clamp(18px,1.6vw,22px);margin-top:34px;width:fit-content;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:3px}
+
+/* Footer: legal lines only. The menu is already pinned to the top */
+.view.on:not(#home){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.view>.wrap{width:100%}
+.site{margin-top:auto;background:var(--blue) url(img/cloth.webp) center/cover;color:var(--cream);font-size:13px;line-height:1.7}
+.site .in{max-width:1120px;margin:0 auto;padding:34px 24px 36px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px 64px}
+.site p{max-width:62em}
+#about .site{position:relative;background:none;width:100%}
+#about .site .in{flex-direction:column}
+#about .site p{max-width:38em}
+.gap{height:104px;flex:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+/* Lists: one wide picture per work */
+.list{display:grid;gap:72px;padding-top:28px}
+.card{display:block}
+.shot{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#241a17}
+.shot>img{width:100%;height:100%;object-fit:cover}
+.shot .over{position:absolute;left:51%;top:18.7%;width:40%;height:auto}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-top:18px}
+.card h2{font-weight:500;font-size:clamp(26px,3vw,36px);line-height:1.2;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s var(--out)}
+.card .meta p{font-size:17px}
+
+/* Detail: logo, one line, where to get it, film, words, pictures */
+.hero{text-align:center;padding:40px 0 44px}
+.hero .oblik{width:min(360px,70vw);margin:0 auto;aspect-ratio:var(--r,1.6);background:var(--red);-webkit-mask:url(img/oblik_word.png) center/contain no-repeat;mask:url(img/oblik_word.png) center/contain no-repeat}
+.hero .pick{width:min(520px,86vw);margin:0 auto}
+.hero .icon{width:148px;margin:0 auto 10px}
+.hero h1.name{font-weight:500;font-size:64px;line-height:1.1}
+.lead{font-size:clamp(21px,2.2vw,27px);line-height:1.4;max-width:30em;margin:30px auto 0;text-wrap:balance}
+.status{font-weight:600;margin-top:10px}
+.btn{display:inline-block;margin-top:24px;padding:13px 30px 14px;border-radius:99px;background:var(--red);color:var(--cream);font-weight:600;font-size:19px;transition:transform .16s var(--out)}
+.btn:active{transform:scale(.97)}
+.film{position:relative}
+.film video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+.ph{position:absolute;left:14px;top:14px;padding:4px 12px 5px;border-radius:6px;background:var(--cream);color:var(--red);font-size:14px;font-weight:600}
+.about{max-width:34em;margin:64px auto 0;font-size:20px;line-height:1.65;text-align:center;text-wrap:pretty}
+ .about+*{margin-top:56px}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.phones img{border-radius:12px;width:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pair img,.pair .blank{border-radius:8px;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pair>:first-child:nth-last-child(odd){grid-column:1/-1}
+.pair .blank{aspect-ratio:16/9;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:15px}
+
+@media (max-aspect-ratio:1/1){
+ #about{--p:min(128vw,60vh)}
+ #about>.emblem{--s:var(--p);left:60vw;top:84px}
+ .poster{justify-content:flex-start;padding-top:calc(var(--p)*.96 + 14px)}
+ .poster h1{font-size:clamp(44px,9vw,76px)}
+ .mail{margin-top:20px}
+}
+@media (hover:hover) and (pointer:fine){
+ .menu a:hover{background-size:100% 1.5px}
+ .card:hover h2{background-size:100% 2px}
+ .btn:hover{transform:scale(1.03)}
+}
+@media (max-width:700px){
+ #home .foot{left:20px;right:20px;bottom:18px;font-size:13px}
+ .poster{padding-left:16px;padding-right:16px}
+ .site{font-size:12px}
+ .site .in{padding:26px 16px 30px;flex-direction:column}
+ .gap{height:72px}
+ body{font-size:16px}
+ .head{padding:14px 16px}
+ .brand .emblem{--s:52px}.brand .word{width:100px}
+ .head .menu{gap:18px;font-size:17px}
+ .wrap{padding:0 16px}
+ .list{gap:44px;padding-top:12px}
+ .shot{border-radius:8px}
+ .hero{padding:24px 0 30px}.lead{margin-top:20px}
+ .about{margin-top:44px;font-size:17px}
+ .phones{grid-auto-flow:column;grid-auto-columns:62%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-16px;margin-right:-16px;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none}
+ .phones img{scroll-snap-align:start}
+ .pair{grid-template-columns:1fr;gap:12px}
+}
+@media (max-height:520px){
+ #home .foot{bottom:8px;font-size:12px}
+}
+@media (max-aspect-ratio:1/1){
+ .big.games,.big.apps{left:50%;right:auto;transform:translate(-50%,-50%)}
+ .big.games{top:var(--gy)}.big.apps{top:var(--ay)}
+}
+@media (prefers-reduced-motion:reduce){.view.on,.view.enter *{animation:none!important}.btn{transition:none;transform:none!important}}
+</style>
+</head>
+<body>
+
+<main id="home" class="view">
+ <div class="layer" id="cloth"></div>
+ <div class="layer" id="paper"></div>
+ <svg id="ring" aria-hidden="true"><circle fill="none" stroke="#A53336"/></svg>
+ <div id="dancer"><img src="img/dancer.webp" alt="A harlequin with a paprika head, dancing"></div>
+</main>
+
+<div id="games" class="view">
+ <div class="wrap list">
+  <a class="card" href="#oblik"><div class="shot"><img src="img/oblik.webp" alt="OBLIK: a grinning bronze-faced figure pulls open two locker doors"></div>
+   <div class="meta"><h2>OBLIK</h2><p>Roblox</p></div></a>
+  <a class="card" href="#pickaxe"><div class="shot"><img src="img/pickaxe_wide.webp" alt="A blue figure sits on a purple rock in pink dunes"><img class="over" src="img/pickaxe_logo_ko.webp" alt=""></div>
+   <div class="meta"><h2>내 곡괭이 어떡하냐 진짜</h2><p>iOS, Android 출시 예정</p></div></a>
+ </div>
+</div>
+
+<div id="apps" class="view">
+ <div class="wrap list">
+  <a class="card" href="#giffa"><div class="shot"><img src="img/giffa.webp" alt="A cartoon cat runs out of a frame, leaving a rainbow trail"></div>
+   <div class="meta"><h2>Giffa</h2><p>macOS</p></div></a>
+ </div>
+</div>
+
+<article id="oblik" class="view" data-page="games">
+ <div class="wrap">
+  <header class="hero">
+   <h1 class="oblik" role="img" aria-label="OBLIK"></h1>
+   <p class="lead">1~4명이 함께하는 Roblox 공포 게임</p>
+   <a class="btn" href="https://www.roblox.com/games/121040116433576" target="_blank" rel="noopener">Roblox에서 플레이</a>
+  </header>
+  <div class="film"><div class="shot"><img src="img/oblik.webp" alt="OBLIK key art"></div></div>
+  <p class="about">멈춘 엘리베이터를 다 같이 고치고, 들키지 않게 숨고, 모두 함께 빠져나가세요.</p>
+ </div>
+</article>
+
+<article id="pickaxe" class="view" data-page="games">
+ <div class="wrap">
+  <header class="hero">
+   <h1><img class="pick" src="img/pickaxe_logo_ko.webp" alt="내 곡괭이 어떡하냐 진짜"></h1>
+   <p class="lead">행성을 골라 바위를 캐고, 더 강해져서 돌아오는 채굴 게임</p>
+   <p class="status">iOS, Android 출시 예정</p>
+  </header>
+  <div class="film"><div class="shot"><img src="img/pickaxe_wide.webp" alt="Key art: a blue figure resting on a rock"></div></div>
+  <p class="about">열 개의 행성을 돌며 바위를 캐요. 레벨이 오를 때마다 새 능력을 고르고, 곡괭이를 벼리고, 장비를 모아 다음 행성으로 가요.</p>
+  <div class="phones">
+   <img src="img/pick1.webp" alt="분홍 행성" loading="lazy"><img src="img/pick2.webp" alt="주황 행성" loading="lazy"><img src="img/pick3.webp" alt="얼음 행성" loading="lazy"><img src="img/pick4.webp" alt="뿔 바위" loading="lazy"><img src="img/pick5.webp" alt="버섯 바위" loading="lazy">
+  </div>
+ </div>
+</article>
+
+<article id="giffa" class="view" data-page="apps">
+ <div class="wrap">
+  <header class="hero">
+   <img class="icon" src="img/giffa_icon.webp" alt="">
+   <h1 class="name">Giffa</h1>
+   <p class="lead">동영상을 GIF로, 화면 녹화도 바로</p>
+   <p class="status">macOS</p>
+  </header>
+  <div class="film"><video src="img/giffa_preview_ko.mp4" poster="img/giffa_poster_ko.jpg" controls playsinline preload="metadata"></video></div>
+  <p class="about">동영상을 넣거나 화면 한 부분을 녹화하면 바로 GIF가 돼요. 계정도, 업로드도 없이 내 맥 안에서만 만들어요.</p>
+  <div class="pair">
+   <img src="img/gifko1.webp" alt="GIF 맞아요" loading="lazy"><img src="img/gifko2.webp" alt="MP4는 어느 쪽일까요?" loading="lazy"><img src="img/gifko3.webp" alt="화질 말고, 용량만 뺐어요" loading="lazy"><img src="img/gifko4.webp" alt="여기부터 여기까지" loading="lazy"><img src="img/gifko5.webp" alt="딱 그 순간만" loading="lazy">
+  </div>
+ </div>
+</article>
+
+<article id="about" class="view">
+ <div class="emblem"><img src="img/dancer.webp" alt=""></div>
+ <div class="poster"><h1>Independent<br>studio in<br>Seoul, Korea</h1><a class="mail" href="mailto:paprikan.kr@gmail.com">paprikan.kr@gmail.com</a></div>
+</article>
+
+<article id="privacy" class="view">
+ <div class="wrap doc">
+  <h1>개인정보처리방침</h1>
+  <p class="date">시행일 2026년 12월 16일</p>
+  <h2>Giffa</h2>
+  <ul>
+   <li>여는 영상, 화면 기록, 만든 GIF는 모두 사용자의 맥 안에서만 처리되고 저장됩니다. 어디로도 보내지 않습니다.</li>
+   <li>계정, 광고, 분석 도구, 추적 기능이 없습니다.</li>
+   <li>화면 기록 권한은 사용자가 화면 기록을 고를 때만 쓰며, 기록한 내용은 맥 밖으로 나가지 않습니다.</li>
+   <li>앱 설정(언어, 저장 위치, 오늘 만든 개수 등)은 맥 안에만 보관됩니다.</li>
+   <li>앱 안 결제는 Apple이 처리합니다. 파프리칸은 카드나 결제 정보를 받지 않습니다.</li>
+   <li>문의를 남기면, 답을 드리기 위해 남겨 주신 내용만 사용합니다.</li>
+  </ul>
+  <h2>문의</h2>
+  <p>개인정보에 관한 문의는 <a href="mailto:paprikan.kr@gmail.com">paprikan.kr@gmail.com</a>로 보내 주세요. 방침이 바뀌면 이 페이지에 먼저 알립니다.</p>
+ </div>
+</article>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,stage=$('#home'),paper=$('#paper'),cloth=$('#cloth'),ring=$('#ring circle'),dancer=$('#dancer');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const lockup=`<div class="lockup"><a class="big games" href="#games" data-go="games">Games</a><a class="big apps" href="#apps" data-go="apps">Apps</a><span class="word" role="img" aria-label="PAPRIKAN"></span>
+<div class="foot"><span>© 2026 PAPRIKAN</span><span class="links"><a href="#about">About</a></span></div></div>`;
+cloth.innerHTML=lockup;paper.innerHTML=lockup;
+$('.lockup',paper).setAttribute('aria-hidden','true');$$('a',paper).forEach(a=>a.tabIndex=-1);
+
+/* Header, footer and entrance order for the inner pages */
+const views=$$('.view');
+for(const v of views.filter(v=>v.id!='home')){
+ const p=v.dataset.page||v.id,cur=n=>p==n?' aria-current="page"':'';
+ v.insertAdjacentHTML('afterbegin',`<div class="bar"><div class="head"><a class="brand" href="#home" aria-label="PAPRIKAN home"><span class="emblem"><img src="img/dancer.webp" alt=""></span><span class="word"></span></a><nav class="menu"><a href="#games"${cur('games')}>Games</a><a href="#apps"${cur('apps')}>Apps</a><a href="#about"${cur('about')}>About</a></nav></div></div>`);
+ v.insertAdjacentHTML('beforeend',`${v.id=='about'?'':'<div class="gap"></div>'}<footer class="site"><div class="in"><p>© 2026 PAPRIKAN. All rights reserved. PAPRIKAN is a studio of XYZ.<br>Roblox is a registered trademark of Roblox Corporation. Mac and macOS are trademarks of Apple Inc. Android is a trademark of Google LLC. All other trademarks are the property of their respective owners.</p></div></footer>`);
+ $$('.wrap>:not(.hero),.hero>*',v).forEach((e,i)=>e.style.setProperty('--i',Math.min(i,6)));
+}
+
+/* Home geometry */
+let W,H,G={};
+const DISC=.40625,RING=.3886,LINE=.0181; // shares of the dancer picture: cream edge, ring middle, ring width
+function layout(){
+ W=stage.clientWidth;H=stage.clientHeight;const port=W<=H,set=(k,v)=>stage.style.setProperty(k,v+'px');
+ const R=port?Math.min(W*.36,H*.185):Math.min(W*.135,H*.25),x=W/2,y=port?H*.46:H*.44;
+ G={port,R,x,y,size:R/DISC};
+ const ww=R*2.02,wy=y+R*1.16;
+ set('--cy',y);set('--fs',port?Math.min(W*.075,H*.042):Math.max(22,Math.min(W*.028,H*.048,56)));set('--gap',R*1.3);
+ set('--ww',ww);set('--wy',wy);set('--gy',y-R-H*.075);set('--ay',wy+ww*280/1830+H*.072);
+ G.words={};for(const k of['games','apps']){const b=$('.big.'+k,cloth),q={x:b.offsetLeft,y:b.offsetTop-b.offsetHeight/2,w:b.offsetWidth,h:b.offsetHeight};if(port)q.x-=q.w/2;G.words[k]=q}
+}
+/* Smallest disc that holds the logo disc and the word, touching the logo disc from inside on the far side */
+function holding(k){
+ const q=G.words[k],pad=G.R*.06,ux=G.port?0:Math.sign(q.x-G.x),uy=G.port?Math.sign(q.y-G.y):0;
+ const c=[[q.x,q.y],[q.x+q.w,q.y],[q.x,q.y+q.h],[q.x+q.w,q.y+q.h]];
+ for(let t=0;t<3000;t+=2){const cx=G.x+ux*t,cy=G.y+uy*t;if(c.every(p=>Math.hypot(p[0]-cx,p[1]-cy)+pad<=G.R+t))return{x:cx,y:cy,r:G.R+t}}
+ return{x:G.x,y:G.y,r:G.R}
+}
+
+/* Springs: the home disc can change its mind halfway */
+const S={x:0,y:0,r:0,dx:0,dy:0,ds:1,da:0},V={},T={...S};for(const k in S)V[k]=0;
+let stiff=170,damp=24,hover=null,px=0,py=0,last=0,raf=0,leave=null;
+const KD={dx:[190,25],dy:[190,25],ds:[190,25],da:[120,13]};
+const far=(x,y)=>Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+const snap=()=>{Object.assign(S,T);for(const k in V)V[k]=0};
+function aim(){
+ const h=hover?holding(hover):{x:G.x+px*G.R*.05,y:G.y+py*G.R*.05,r:G.R};
+ Object.assign(T,h);T.dx=G.x-G.size/2+(hover?0:px*G.R*.07);T.dy=G.y-G.size/2+(hover?0:py*G.R*.07);T.ds=G.size/100;
+ T.da=hover?(G.port?0:hover=='games'?-7:7):px*3;
+ stiff=170;damp=hover?21:24;
+ if(reduce.matches)snap();
+ wake();
+}
+function draw(){
+ const r=Math.max(0,S.r);
+ paper.style.clipPath=`circle(${r}px at ${S.x}px ${S.y}px)`;
+ ring.setAttribute('cx',S.x);ring.setAttribute('cy',S.y);ring.setAttribute('r',Math.max(0,r-(DISC-RING)*G.size));ring.setAttribute('stroke-width',LINE*G.size);
+ const c=G.size/2;if(dancer.offsetWidth!=Math.round(G.size))dancer.style.width=dancer.style.height=G.size+'px';
+ dancer.style.transform=`translate(${S.dx}px,${S.dy}px) scale(${S.ds*100/G.size}) translate(${c}px,${c}px) rotate(${S.da}deg) translate(${-c}px,${-c}px)`;
+}
+function tick(t){
+ const dt=Math.min(.032,(t-last)/1000||.016);last=t;let busy=false;
+ for(let n=0;n<4;n++)for(const k in S){const[a,b]=KD[k]||[stiff,damp],f=(T[k]-S[k])*a-V[k]*b;V[k]+=f*dt/4;S[k]+=V[k]*dt/4}
+ for(const k in S){const e=k=='ds'?.0005:.03;if(Math.abs(T[k]-S[k])>e||Math.abs(V[k])>e*4)busy=true;else{S[k]=T[k];V[k]=0}}
+ draw();
+ raf=busy?requestAnimationFrame(tick):0;
+ if(leave&&S.r>=far(S.x,S.y)&&Math.hypot(S.dx-T.dx,S.dy-T.dy)<22)leave();
+}
+function wake(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+const still=()=>{cancelAnimationFrame(raf);raf=0};
+
+/* Page changes */
+let view=null,done=null;
+const TITLES={games:'Games',apps:'Apps',about:'About',privacy:'개인정보처리방침',oblik:'OBLIK',pickaxe:'내 곡괭이 어떡하냐 진짜',giffa:'Giffa'};
+function enter(el){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}
+
+/* home -> page: the disc opens to the whole screen, the dancer steps into the corner */
+function fromHome(el){
+ el.classList.add('on');scrollTo(0,0);
+ const b=$('.brand .emblem',el).getBoundingClientRect();
+ stage.classList.add('leaving');hover=null;
+ T.r=far(S.x,S.y)*1.12+40;T.dx=b.left;T.dy=b.top;T.ds=b.width/100;T.da=0;stiff=90;damp=19;
+ const end=()=>{leave=null;done=null;still();stage.classList.remove('on','leaving');root.classList.remove('athome');enter(el)};
+ leave=done=end;
+ if(reduce.matches){snap();end()}else wake();
+}
+/* page -> home: paper covers the page, then closes down to the logo */
+function toHome(old){
+ const b=$('.brand .emblem',old)?.getBoundingClientRect();
+ root.classList.add('athome');stage.classList.add('on');stage.classList.remove('leaving');old.classList.remove('on','enter');
+ layout();px=py=0;hover=null;
+ S.x=G.x;S.y=G.y;S.r=far(G.x,G.y);S.da=0;
+ if(b&&b.bottom>0){S.dx=b.left;S.dy=b.top;S.ds=b.width/100}else{S.dx=G.x-G.size/2;S.dy=G.y-G.size/2;S.ds=G.size/100}
+ for(const k in V)V[k]=0;draw();aim();stiff=95;damp=19;
+ if(!reduce.matches)stage.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});
+}
+function route(){
+ done?.();
+ const h=location.hash.slice(1),id=views.some(v=>v.id==h)?h:'home',el=$('#'+id),old=view&&$('#'+view);
+ if(id==view)return;
+ view=id;document.title=TITLES[id]?TITLES[id]+' · PAPRIKAN':'PAPRIKAN';
+ $$('video').forEach(v=>{if(!el.contains(v))v.pause()});
+ if(!old){ // first look
+  if(id=='home'){root.classList.add('athome');stage.classList.add('on');layout();
+   S.x=T.x=G.x;S.y=T.y=G.y;S.r=far(G.x,G.y);S.dx=G.x-G.size/2;S.dy=G.y-G.size/2;S.ds=G.size/100;draw();aim();snap_first();
+  }else{el.classList.add('on');enter(el)}
+  return}
+ if(id=='home')return toHome(old);
+ if(old.id=='home')return fromHome(el);
+ old.classList.remove('on','enter');el.classList.add('on');scrollTo(0,0);
+}
+/* first look: the whole page is paper, then it closes down to the logo */
+function snap_first(){
+ if(reduce.matches){snap();draw();return}
+ S.dx=T.dx;S.dy=T.dy;S.ds=T.ds;V.r=0;stiff=60;damp=15.5;wake();
+}
+addEventListener('scroll',()=>$$('.view.on .bar').forEach(b=>b.classList.toggle('lift',scrollY>4)),{passive:true});
+addEventListener('hashchange',route);
+
+/* Pointer and keyboard on the home */
+const athome=()=>view=='home';
+const near=e=>e.target.closest?.('[data-go]')?.dataset.go||null;
+document.addEventListener('pointerover',e=>{if(athome()&&e.pointerType=='mouse'){const h=near(e);if(h!=hover){hover=h;aim()}}});
+addEventListener('pointermove',e=>{if(!athome()||e.pointerType!='mouse')return;px=(e.clientX/W-.5)*2;py=(e.clientY/H-.5)*2;if(!hover)aim()});
+root.addEventListener('pointerleave',()=>{px=py=0;hover=null;if(athome())aim()});
+document.addEventListener('focusin',e=>{if(athome()&&e.target.matches(':focus-visible')){hover=near(e);aim()}});
+document.addEventListener('focusout',()=>{if(athome()&&hover){hover=null;aim()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!athome())location.hash=$('#'+view).dataset.page||'home'});
+addEventListener('resize',()=>{if(athome()){layout();aim();snap();draw()}});
+
+(document.fonts?Promise.race([document.fonts.load('500 40px Jost'),new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(route,route);
+})();
+</script>
+</body>
+</html>
