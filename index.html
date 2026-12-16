@@ -41,7 +41,7 @@ html.athome,html.athome body{overflow:hidden}
 #home{position:fixed;inset:0;z-index:20;display:none;overflow:hidden;color:var(--cream)}
 #home.on{display:block}
 .layer{position:absolute;inset:0}
-#cloth{background:var(--blue) url(img/cloth.webp?v=20261217b) center/cover}
+#cloth{background:var(--blue) url(img/cloth.webp?v=20261217c) center/cover}
 #paper{background:var(--cream);color:var(--red);clip-path:circle(0 at 50% 50%)}
 #ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .lockup{position:absolute;inset:0;transition:opacity .25s var(--out)}
@@ -77,7 +77,7 @@ html.athome,html.athome body{overflow:hidden}
 .doc li{margin:6px 0}
 #home .foot .links{display:flex;gap:28px}
 /* About: one poster. The dancer runs off the cloth, one line of type */
-#about{position:relative;overflow:clip;background:var(--blue) url(img/cloth.webp?v=20261217b) center/cover;color:var(--cream)}
+#about{position:relative;overflow:clip;background:var(--blue) url(img/cloth.webp?v=20261217c) center/cover;color:var(--cream)}
 #about .bar{color:var(--red);background:var(--cream);border:0}
 #about>.emblem{--s:min(124vh,76vw);position:absolute;left:82vw;top:112px;transform:translateX(-50%)}
 .poster{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1120px;width:100%;margin:0 auto;padding:64px 24px 40px}
@@ -87,7 +87,7 @@ html.athome,html.athome body{overflow:hidden}
 /* Footer: legal lines only. The menu is already pinned to the top */
 .view.on:not(#home){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 .view>.wrap{width:100%}
-.site{margin-top:auto;background:var(--blue) url(img/cloth.webp?v=20261217b) center/cover;color:var(--cream);font-size:13px;line-height:1.7}
+.site{margin-top:auto;background:var(--blue) url(img/cloth.webp?v=20261217c) center/cover;color:var(--cream);font-size:13px;line-height:1.7}
 .site .in{max-width:1120px;margin:0 auto;padding:34px 24px 36px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px 64px}
 .site p{max-width:62em}
 #about .site{position:relative;background:none;width:100%}
@@ -175,7 +175,7 @@ html.athome,html.athome body{overflow:hidden}
  <div class="layer" id="cloth"></div>
  <div class="layer" id="paper"></div>
  <svg id="ring" aria-hidden="true"><circle fill="none" stroke="#A53336"/></svg>
- <div id="dancer"><img src="img/dancer.webp?v=20261217b" alt="A harlequin with a paprika head, dancing"></div>
+ <div id="dancer"><img src="img/dancer.webp?v=20261217c" alt="A harlequin with a paprika head, dancing"></div>
 </main>
 
 <div id="games" class="view">
@@ -238,7 +238,7 @@ html.athome,html.athome body{overflow:hidden}
 </article>
 
 <article id="about" class="view">
- <div class="emblem"><img src="img/dancer.webp?v=20261217b" alt=""></div>
+ <div class="emblem"><img src="img/dancer.webp?v=20261217c" alt=""></div>
  <div class="poster"><h1>Independent<br>studio in<br>Seoul, Korea</h1><a class="mail" href="mailto:paprikan.kr@gmail.com">paprikan.kr@gmail.com</a></div>
 </article>
 
@@ -274,7 +274,7 @@ $('.lockup',paper).setAttribute('aria-hidden','true');$$('a',paper).forEach(a=>a
 const views=$$('.view');
 for(const v of views.filter(v=>v.id!='home')){
  const p=v.dataset.page||v.id,cur=n=>p==n?' aria-current="page"':'';
- v.insertAdjacentHTML('afterbegin',`<div class="bar"><div class="head"><a class="brand" href="#home" aria-label="PAPRIKAN home"><span class="emblem"><img src="img/dancer.webp?v=20261217b" alt=""></span><span class="word"></span></a><nav class="menu"><a href="#games"${cur('games')}>Games</a><a href="#apps"${cur('apps')}>Apps</a><a href="#about"${cur('about')}>About</a></nav></div></div>`);
+ v.insertAdjacentHTML('afterbegin',`<div class="bar"><div class="head"><a class="brand" href="#home" aria-label="PAPRIKAN home"><span class="emblem"><img src="img/dancer.webp?v=20261217c" alt=""></span><span class="word"></span></a><nav class="menu"><a href="#games"${cur('games')}>Games</a><a href="#apps"${cur('apps')}>Apps</a><a href="#about"${cur('about')}>About</a></nav></div></div>`);
  v.insertAdjacentHTML('beforeend',`${v.id=='about'?'':'<div class="gap"></div>'}<footer class="site"><div class="in"><p>© 2026 PAPRIKAN. All rights reserved. PAPRIKAN is a studio of XYZ.<br>Roblox is a registered trademark of Roblox Corporation. Mac and macOS are trademarks of Apple Inc. Android is a trademark of Google LLC. All other trademarks are the property of their respective owners.</p></div></footer>`);
  $$('.wrap>:not(.hero),.hero>*',v).forEach((e,i)=>e.style.setProperty('--i',Math.min(i,6)));
 }
